@@ -1,0 +1,159 @@
+{
+    "info": {
+        "_postman_id": "tripsoul-collection-id",
+        "name": "TripSoul Data Seeder (No Auth)",
+        "description": "Collection to easily seed data into TripSoul Database without login",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:5000",
+            "type": "string"
+        },
+        {
+            "key": "goaId",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "1. Create Destination: Goa",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "var jsonData = pm.response.json();",
+                            "if(jsonData.success && jsonData.data) {",
+                            "    pm.collectionVariables.set(\"goaId\", jsonData.data._id || jsonData.data.id);",
+                            "    console.log(\"Goa ID set:\", pm.collectionVariables.get(\"goaId\"));",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"Goa\",\n  \"alias\": \"goa\",\n  \"tagline\": \"Beaches, Sun & Sand\",\n  \"overview\": \"Goa is a state in western India with coastlines stretching along the Arabian Sea.\",\n  \"destinationHighlights\": [\"Baga Beach\", \"Fort Aguada\", \"Dudhsagar Falls\"],\n  \"bestFor\": [\"Party\", \"Relaxation\", \"Water Sports\"],\n  \"heroImage\": \"https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?q=80&w=2574&auto=format&fit=crop\",\n  \"rating\": 4.8\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/api/destinations",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "destinations"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "2. Create Package: Goa Party Trip",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"title\": \"Goa Party Weekender\",\n  \"alias\": \"goa-party-weekender\",\n  \"destinationId\": \"{{goaId}}\",\n  \"location\": \"Goa, India\",\n  \"price\": \"₹15,000\",\n  \"oldPrice\": \"₹20,000\",\n  \"duration\": \"4 Days / 3 Nights\",\n  \"heroImg\": \"https://images.unsplash.com/photo-1499363536502-87642509e31b?q=80&w=2574&auto=format&fit=crop\",\n  \"description\": \"Experience the ultimate party vibe in Goa with this curated weekend package.\",\n  \"inclusions\": [\"Hotel Stay\", \"Breakfast\", \"Airport Transfer\", \"Club Entry\"],\n  \"exclusions\": [\"Flights\", \"Personal Expenses\"],\n  \"rating\": 4.5\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/api/packages",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "packages"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "3. Create Destination: Paris",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "var jsonData = pm.response.json();",
+                            "if(jsonData.success && jsonData.data) {",
+                            "    pm.collectionVariables.set(\"parisId\", jsonData.data._id || jsonData.data.id);",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"Paris\",\n  \"alias\": \"paris\",\n  \"tagline\": \"City of Love\",\n  \"overview\": \"Paris, France's capital, is a major European city and a global center for art, fashion, gastronomy and culture.\",\n  \"destinationHighlights\": [\"Eiffel Tower\", \"Louvre Museum\", \"Notre Dame\"],\n  \"bestFor\": [\"Honeymoon\", \"Art\", \"City Walk\"],\n  \"heroImage\": \"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2673&auto=format&fit=crop\",\n  \"rating\": 4.9\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/api/destinations",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "destinations"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "4. Create Package: Romantic Paris",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"title\": \"Paris Honeymoon Delight\",\n  \"alias\": \"paris-honeymoon-delight\",\n  \"destinationId\": \"{{parisId}}\",\n  \"location\": \"Paris, France\",\n  \"price\": \"₹2,50,000\",\n  \"oldPrice\": \"₹3,00,000\",\n  \"duration\": \"7 Days / 6 Nights\",\n  \"heroImg\": \"https://images.unsplash.com/photo-1511739001486-6bfe10ce7859?q=80&w=2574&auto=format&fit=crop\",\n  \"description\": \"A romantic getaway in the heart of Paris including a dinner cruise.\",\n  \"inclusions\": [\"5 Star Hotel\", \"Seine Cruise\", \"Museum Pass\", \"Breakfast\"],\n  \"exclusions\": [\"Flights\", \"Visa Fees\"],\n  \"rating\": 5.0\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/api/packages",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "packages"
+                    ]
+                }
+            },
+            "response": []
+        }
+    ]
+}

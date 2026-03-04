@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@theme {
+  --color-primary: #0f172a;
+  --color-accent: #3b82f6;
+  --color-text-dark: #1e293b;
+  --color-text-light: #64748b;
+  --color-bg-gray: #f8fafc;
+  --color-footer-bg: #0f172a;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+/* Global Styles & Animations */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-gray);
+  color: var(--color-text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scroll Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered delays if needed */
+.delay-100 {
+  transition-delay: 0.1s;
+}
+
+.delay-200 {
+  transition-delay: 0.2s;
+}
+
+.delay-300 {
+  transition-delay: 0.3s;
+}
+
+/* Custom Scrollbar for horizontal sections */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+@layer components {
+  .nav-underline {
+    @apply relative inline-block cursor-pointer
+      text-[15px] font-medium
+      transition-all duration-300;
+  }
+
+  .nav-underline::after {
+    content: "";
+    @apply absolute left-0 -bottom-[6px]
+      w-0 h-[2px]
+      bg-gradient-to-r from-[#4facfe] to-[#00f2fe]
+      transition-all duration-300;
+  }
+
+  .nav-underline:hover::after {
+    width: 100%;
+  }
+
+  .nav-underline:hover {
+    transform: translateY(-1px);
+    color: #4facfe;
+  }
+}
+.scrollbar-hide {
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE / Edge */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  height: 0;
+  display: none;                /* Chrome / Safari */
+}
